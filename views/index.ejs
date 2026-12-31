@@ -1,52 +1,51 @@
-<section id="hero">
+<%- messages() %>
+<div class="home-page">
+  <section id="hero" aria-labelledby="hero-heading">
     <div id="hero-text">
-        <h1>Welcome to CSE Motors!</h1>
-        <div id="cta-button">
-            <img src="/images/site/own_today.png" alt="Own it today">
-        </div>
+      <p class="eyebrow">CSE Motors / Featured vehicle</p>
+      <h1 id="hero-heading">Timeless design.<br>Iconic performance.</h1>
+      <p class="hero-description">Discover the DMC DeLorean and explore our collection of vehicles.</p>
+      <a class="button" id="cta-button" href="#vehicle-navigation">Explore our vehicles <span aria-hidden="true">&rarr;</span></a>
     </div>
-    <img src="/images/vehicles/delorean.jpg" alt="DMC Delorean" id="hero-img">
-</section>
-
-<section id="upgrades">
-    <h2>DMC Delorean Upgrades</h2>
-    <div class="upgrade-grid">
-        <div class="upgrade-card">
-        <div class="img-container">
-            <img src="/images/upgrades/flux-cap.png" alt="Flux Capacitor">
-        </div>
-        <a href="#">Flux Capacitor</a>
-        </div>
-        <div class="upgrade-card">
-        <div class="img-container">
-            <img src="/images/upgrades/flame.jpg" alt="Flame Decals">
-        </div>
-        <a href="#">Flame Decals</a>
-        </div>
-        <div class="upgrade-card">
-            <div class="img-container">
-                <img src="/images/upgrades/bumper_sticker.jpg" alt="Bumper Stickers">
-            </div>
-        <a href="#">Bumper Stickers</a>
-        </div>
-        <div class="upgrade-card">
-            <div class="img-container">
-                <img src="/images/upgrades/hub-cap.jpg" alt="Hub Caps">
-            </div>
-        <a href="#">Hub Caps</a>
-        </div>
-    </div>
-</section>
-
-<section id="reviews">
-    <h2>DMC Delorean Reviews</h2>
-    <ul>
-        <li>"So fast it's almost like traveling in time." (4/5)</li>
-        <li>"Coolest ride on the road." (4.5/5)</li>
-        <li>"I'm feeling Marty McFly!" (5/5)</li>
-        <li>"The most futuristic ride of our day." (4.5/5)</li>
-        <li>"80's livin and I love it!" (5/5)</li>
-    </ul>
-</section>
-
-<%- messages() %>.
+    <figure class="hero-visual">
+      <img src="/images/vehicles/delorean.jpg" alt="Silver DMC DeLorean" id="hero-img" fetchpriority="high">
+      <figcaption><span>Featured model</span><strong>DMC DeLorean</strong></figcaption>
+    </figure>
+  </section>
+  <div class="home-sections">
+    <section id="upgrades" aria-labelledby="upgrades-heading">
+      <p class="eyebrow">Make it your own</p>
+      <h2 id="upgrades-heading">DeLorean upgrades</h2>
+      <div class="upgrade-grid">
+        <% const upgrades = [
+          ['flux-cap.png', 'Flux Capacitor'],
+          ['flame.jpg', 'Flame Decals'],
+          ['bumper_sticker.jpg', 'Bumper Stickers'],
+          ['hub-cap.jpg', 'Hub Caps']
+        ]; %>
+        <% upgrades.forEach(([image, name]) => { %>
+          <article class="upgrade-card">
+            <div class="img-container"><img src="/images/upgrades/<%= image %>" alt="" loading="lazy"></div>
+            <h3><%= name %></h3>
+          </article>
+        <% }) %>
+      </div>
+    </section>
+    <section id="reviews" aria-labelledby="reviews-heading">
+      <p class="eyebrow">Behind the wheel</p>
+      <h2 id="reviews-heading">DeLorean reviews</h2>
+      <ul class="featured-reviews">
+        <% const featuredReviews = [
+          ["So fast it's almost like traveling in time.", '4/5'],
+          ['Coolest ride on the road.', '4.5/5'],
+          ["I'm feeling Marty McFly!", '5/5'],
+          ['The most futuristic ride of our day.', '4.5/5'],
+          ["80's livin and I love it!", '5/5']
+        ]; %>
+        <% featuredReviews.forEach(([quote, rating]) => { %>
+          <li><span class="review-rating" aria-label="Rating <%= rating %>"><span aria-hidden="true">&#9733;</span> <%= rating %></span><blockquote><%= quote %></blockquote></li>
+        <% }) %>
+      </ul>
+    </section>
+  </div>
+</div>
