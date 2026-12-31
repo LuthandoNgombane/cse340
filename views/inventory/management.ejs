@@ -17,8 +17,11 @@
 <h2>Manage Inventory</h2>
 <p>Select a classification from the list to see the items belonging to the classification.</p>
 <%- classificationSelect %>
+<input type="hidden" id="accountType" value="<%= locals.accountData.account_type %>">
 
-<table id="inventoryDisplay"></table>
+<div class="table-scroll" role="region" aria-label="Inventory results" tabindex="0">
+  <table id="inventoryDisplay"></table>
+</div>
 
 <noscript>JavaScript must be enabled to use this page.</noscript>
 
