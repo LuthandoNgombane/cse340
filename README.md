@@ -1,47 +1,170 @@
-## Getting Started
+# CSE Motors | Full-Stack Automotive Web Application
 
-This document is intended to get you started quickly in building a backend driven Node.js application complete with pages and content, backend logic and a PostgreSQL database for data storage.
-## Prerequisites
+CSE Motors is a full-stack automotive dealership web application built using Node.js, Express, EJS and PostgreSQL.
 
-The only prerequisite software required to have installed at this point is Git for version control and a code editor - we will use VS Code (VSC).
+Originally developed as part of the CSE340 Backend Development course at BYU–Idaho, the application has been enhanced with a modern, responsive user interface and provides vehicle inventory management, user authentication, account management and customer review functionality.
 
-## Package Management
+## Live Application
 
-The foundation of the project development software is Node. While functional, Node depends on "packages" to add functionality to accomplish common tasks. This requires a package manager. Three common managers are NPM (Node Package Manager), YARN, and PNPM. While all do the same thing, they do it slightly differently. We will use PNPM for two reasons: 1) All packages are stored on your computer only once and then symlinks (system links) are created from the package to the project as needed, 2) performance is increased meaning that when the project builds, it does so faster.
-You will need to either install or activate PNPM before using it. See https://pnpm.io/
+https://cse340-fmql.onrender.com/
 
-## Install the Project Dependencies
+## Key Features
 
-1. Open the downloaded project folder (where this file is located) in VS Code (VSC).
-2. Open the VSC terminal: Terminal > New Window.
-3. Run the following command in the terminal:
+### Vehicle Inventory
+- Dynamic vehicle classifications.
+- Vehicle browsing by category.
+- Detailed vehicle information, images, specifications and pricing.
+- Inventory creation, modification and deletion functionality.
+- Vehicle classification management.
+
+### User Authentication and Account Management
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Session management.
+- Client, Employee and Administrator account roles.
+- Account information and password management.
+
+### Customer Reviews
+- View vehicle reviews.
+- Submit customer reviews.
+- Edit and delete personal reviews.
+
+### User Interface
+- Modern automotive dealership design.
+- Responsive layouts for desktop, tablet and mobile devices.
+- Reusable EJS templates and partials.
+- Dynamic navigation.
+- Consistent form styling.
+- Accessible navigation and keyboard focus indicators.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Server-side JavaScript runtime |
+| Express.js | Backend web framework |
+| EJS | Server-side template rendering |
+| PostgreSQL | Relational database |
+| HTML5 | Page structure |
+| CSS3 | Responsive design and styling |
+| JavaScript | Client-side functionality |
+| JSON Web Tokens | User authentication |
+| bcrypt | Password hashing |
+| Express Validator | Input validation |
+| PNPM | Package management |
+| Git and GitHub | Version control |
+| Render | Application and database hosting |
+
+## Application Architecture
+
+The application follows the Model-View-Controller (MVC) architectural pattern, separating database operations, business logic and user interface rendering.
+
+| Directory | Responsibility |
+|---|---|
+| controllers/ | Application logic and request handling |
+| models/ | PostgreSQL database operations |
+| views/ | EJS page templates |
+| views/partials/ | Reusable interface components |
+| views/layouts/ | Shared application layout |
+| routes/ | Express application routing |
+| utilities/ | Shared functions, validation and middleware |
+| database/ | Database connection and SQL scripts |
+| public/ | Stylesheets, images and client-side JavaScript |
+| server.js | Application entry point |
+
+## Frontend Design
+
+The frontend uses native CSS and server-rendered EJS templates without requiring additional frontend frameworks.
+
+The original stylesheet is retained in `public/css/styles.css`, with the modernized design implemented in `public/css/redesign.css`.
+
+The redesign focuses on responsive layouts, improved typography, visual consistency, accessibility and the reuse of existing application assets.
+
+## Local Installation
+
+### Prerequisites
+
+- Node.js
+- PNPM
+- Git
+- PostgreSQL database
+
+### Clone the repository
+
+    git clone https://github.com/LuthandoNgombane/cse340.git
+    cd cse340
+
+### Install dependencies
 
     pnpm install
 
-4. The first time it may take a few minutes, depending on the speed of your computer and the speed of your Internet connection. This command will instruct PNPM to read the package.json file and download and install the dependencies (packages) needed for the project. It will build a "node_modules" folder storing each dependency and its dependencies. It should also create a pnpm-lock.yaml file. This file should NEVER be altered by you. It is an internal file (think of it as an inventory) that PNPM uses to keep track of everything in the project.
+### Configure environment variables
 
-## Start the Express Server
+Create a `.env` file in the project root with the following variables:
 
-With the packages installed you're ready to run the initial test.
-1. If the VSC terminal is still open use it. If it is closed, open it again using the same command as before.
-2. Type the following command, then press Enter:
+    PORT=5500
+    HOST=localhost
+    NODE_ENV=production
+    DATABASE_URL=your_postgresql_connection_string
+    SESSION_SECRET=your_session_secret
+    ACCESS_TOKEN_SECRET=your_access_token_secret
+
+Use a PostgreSQL database initialized with the required application tables.
+
+When connecting to a Render-hosted database from a local computer, use the external database connection URL.
+
+Never commit environment variables or database credentials to version control.
+
+### Start the development server
 
     pnpm run dev
 
-3. If the command works, you should see the message "app listening on localhost:5500" in the console.
-4. Open the package.json file.
-5. Note the "Scripts" area? There is a line with the name of "dev", which tells the nodemon package to run the server.js file.
-6. This is the command you just ran.
-7. Open the server.js file.
-8. Near the bottom you'll see two variables "Port" and "Host". The values for the variables are stored in the .env file.
-9. These variables are used when the server starts on your local machine.
+Open the application at:
 
-## Move the demo file
+http://localhost:5500
 
-When you installed Git and cloned the remote repository in week 1, you should have created a simple web page.
-1. Find and move that simple web page to the public folder. Be sure to note its name.
-## Test in a browser
+### Start the production server
 
-1. Go to http://localhost:5500 in a browser tab. Nothing should be visible as the server has not been setup to repond to that route.
-2. Add "/filename.html" to the end of the URL (replacing filename with the name of the file you moved to the public folder).
-3. You should see that page in the browser.
+    pnpm start
+
+## Deployment
+
+The application is hosted on Render using a PostgreSQL database.
+
+- Build command: `pnpm install`
+- Start command: `pnpm start`
+- Deployment branch: `main`
+
+Environment variables are configured through the Render dashboard. A Render-hosted application can use the internal database connection URL when the database is accessible through Render's private network.
+
+## Skills Demonstrated
+
+- Full-stack web application development.
+- Model-View-Controller architecture.
+- Relational database design and integration.
+- Server-side rendering.
+- HTTP routing and middleware.
+- Authentication and authorization.
+- CRUD operations.
+- Asynchronous JavaScript.
+- Server-side input validation.
+- Responsive web design.
+- Git branching and pull request workflows.
+- Cloud application deployment.
+
+## Future Improvements
+
+- Automated unit and integration testing.
+- Enhanced vehicle search and filtering.
+- Further security and authorization hardening.
+- Improved database connection configuration.
+- Performance and accessibility auditing.
+
+## Developer
+
+**Luthando Ngombane**
+
+Software Development — BYU–Idaho
+
+GitHub: https://github.com/LuthandoNgombane
